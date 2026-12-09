@@ -33,6 +33,7 @@ routeAlias: Outline
         <h1><Link to="w10">第十周教材</Link></h1>
         <h1><Link to="w12">第十二周教材</Link></h1>
         <h1><Link to="w13">第十三周教材</Link></h1>
+        <h1><Link to="w14">第十四周教材</Link></h1>
     </div>
 </div>
 
@@ -1445,6 +1446,139 @@ color: dark
         <div style="width: 50%; display: flex; flex-direction: column; align-items: center; text-align: center; box-sizing: border-box;">
         <p><a href="https://commons.wikimedia.org/wiki/File:Detected-with-YOLO--Schreibtisch-mit-Objekten.jpg#/media/File:Detected-with-YOLO--Schreibtisch-mit-Objekten.jpg"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Detected-with-YOLO--Schreibtisch-mit-Objekten.jpg/1280px-Detected-with-YOLO--Schreibtisch-mit-Objekten.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="Detected-with-YOLO--Schreibtisch-mit-Objekten.jpg" height="823" width="1280"></a><br>By (<a href="//commons.wikimedia.org/wiki/User:MTheiler" title="User:MTheiler">MTheiler</a>) - <span class="int-own-work" lang="en">Own work</span>, <a href="https://creativecommons.org/licenses/by-sa/4.0" title="Creative Commons Attribution-Share Alike 4.0">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/75843378">Link</a></p>
         使用 YOLOv3 進行物件識別的範例
+        </div>
+    </div>
+</div>
+
+---
+transition: slide-left
+layout: top-title
+color: dark
+routeAlias: w14
+---
+
+::title::
+
+<h1 style="font-size: 2.5rem; font-weight: bold;">物聯網專案的構想</h1>
+
+::content::
+
+<div style="display: flex; gap: 24px; color: #e6e8eb;">
+  <div style="flex: 1;">
+    <div style="font-size: 1.1rem; font-weight: bold; text-align: center; margin-bottom: 8px;">硬體專題</div>
+    <div style="display: flex; flex-direction: column; gap: 6px; text-align: center;">
+      <div style="padding: 8px 4px; border-radius: 8px; background: rgba(255,255,255,0.1);">
+        <div style="font-size: 0.8rem; opacity: 0.6;">1</div>
+        <div style="font-size: 1.05rem; font-weight: bold;">找出問題</div>
+        <div style="font-size: 0.8rem; opacity: 0.6;">釐清要解決什麼</div>
+      </div>
+      <div style="padding: 8px 4px; border-radius: 8px; background: rgba(255,255,255,0.1);">
+        <div style="font-size: 0.8rem; opacity: 0.6;">2</div>
+        <div style="font-size: 1.05rem; font-weight: bold;">思考如何解決</div>
+        <div style="font-size: 0.8rem; opacity: 0.6;">構想解決方向</div>
+      </div>
+      <div style="padding: 8px 4px; border-radius: 8px; background: rgba(255,255,255,0.1);">
+        <div style="font-size: 0.8rem; opacity: 0.6;">3</div>
+        <div style="font-size: 1.05rem; font-weight: bold;">規劃輸入與輸出</div>
+        <div style="font-size: 0.8rem; opacity: 0.6;">輸入：感測器、網路 ／ 輸出：顯示、執行器</div>
+      </div>
+      <div style="padding: 8px 4px; border-radius: 8px; background: rgba(255,255,255,0.1);">
+        <div style="font-size: 0.8rem; opacity: 0.6;">4</div>
+        <div style="font-size: 1.05rem; font-weight: bold;">比較並選擇最佳方案</div>
+        <div style="font-size: 0.8rem; opacity: 0.6;">比較不同元件組合</div>
+      </div>
+      <div style="padding: 8px 4px; border-radius: 8px; background: rgba(255,255,255,0.1);">
+        <div style="font-size: 0.8rem; opacity: 0.6;">5</div>
+        <div style="font-size: 1.05rem; font-weight: bold;">實作</div>
+        <div style="font-size: 0.8rem; opacity: 0.6;">組裝硬體並燒錄程式測試</div>
+      </div>
+    </div>
+  </div>
+<div style="flex: 1;">
+    <div style="font-size: 1.1rem; font-weight: bold; text-align: center; margin-bottom: 8px;">
+      程式設計 <span style="font-size: 0.8rem; font-weight: normal; opacity: 0.6;">(以程式競賽為例)</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px; text-align: center;">
+      <div style="padding: 8px 4px; border-radius: 8px; background: rgba(255,255,255,0.1);">
+        <div style="font-size: 0.8rem; opacity: 0.6;">1</div>
+        <div style="font-size: 1.05rem; font-weight: bold;">閱讀問題</div>
+        <div style="font-size: 0.8rem; opacity: 0.6;">理解題目要求</div>
+      </div>
+      <div style="padding: 8px 4px; border-radius: 8px; background: rgba(255,255,255,0.1);">
+        <div style="font-size: 0.8rem; opacity: 0.6;">2</div>
+        <div style="font-size: 1.05rem; font-weight: bold;">思考演算法</div>
+        <div style="font-size: 0.8rem; opacity: 0.6;">構想可行的解法</div>
+      </div>
+      <div style="padding: 8px 4px; border-radius: 8px; background: rgba(255,255,255,0.1);">
+        <div style="font-size: 0.8rem; opacity: 0.6;">3</div>
+        <div style="font-size: 1.05rem; font-weight: bold;">確認輸入輸出</div>
+        <div style="font-size: 0.8rem; opacity: 0.6;">格式與範圍限制</div>
+      </div>
+      <div style="padding: 8px 4px; border-radius: 8px; background: rgba(255,255,255,0.1);">
+        <div style="font-size: 0.8rem; opacity: 0.6;">4</div>
+        <div style="font-size: 1.05rem; font-weight: bold;">比較並選擇最佳解法</div>
+        <div style="font-size: 0.8rem; opacity: 0.6;">評估時間與空間複雜度</div>
+      </div>
+      <div style="padding: 8px 4px; border-radius: 8px; background: rgba(255,255,255,0.1);">
+        <div style="font-size: 0.8rem; opacity: 0.6;">5</div>
+        <div style="font-size: 1.05rem; font-weight: bold;">實作</div>
+        <div style="font-size: 0.8rem; opacity: 0.6;">撰寫程式並測試</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+---
+transition: slide-left
+layout: top-title
+color: dark
+---
+
+::title::
+
+<h1 style="font-size: 2.5rem; font-weight: bold;">物聯網專案的設計</h1>
+
+::content::
+
+<div style="margin-bottom: 10px;">
+    <div style="width: 100%; display: flex; align-items: flex-start; box-sizing: border-box;">
+        <div style="width: 50%; padding-right: 20px; box-sizing: border-box;">
+            <h2><span style="background:#FFE45E; color:black;"></span>物聯網專案的設計重點：<br>分析需求後尋找合適的元件<br><br>如何尋找?</h2><br>
+            <h2 v-click="1">觀察生活中的產品，理解原理後，找尋對應的元件。</h2>
+            <h2 v-click="2">學習相關領域知識，以專有名詞為關鍵字，找到能解決問題的元件。</h2>
+            <h2 v-click="3">做到一半時，構想/補上功能，尋找能解決新問題的原件。</h2>
+        </div>
+        <div style="width: 50%; display: flex; flex-direction: column; align-items: center; text-align: center; box-sizing: border-box;" v-click="4">
+            <img src="./public/PXL_20261209_102005237.jpg">
+            <p>大概在第六周提過的 side project 現在多了以紅外線感測器，可以用特定紅外線遙控器控制顯示圖片或是切回原有功能</p>
+        </div>
+    </div>
+</div>
+
+
+---
+transition: slide-left
+layout: top-title
+color: dark
+---
+
+::title::
+
+<h1 style="font-size: 2.5rem; font-weight: bold;">物聯網專案的構想</h1>
+
+::content::
+
+<div style="margin-bottom: 10px;">
+    <div style="width: 100%; display: flex; align-items: flex-start; box-sizing: border-box;">
+        <div style="width: 50%; padding-right: 20px; box-sizing: border-box;">
+            <h2>物聯網專案的構想重點：<br>分析需求後尋找合適的元件<span style="background:#FFE45E; color:black;">組合</span><br><br>要注意什麼?</h2><br>
+            <h2 v-click="1">元件間有可能是 1 + 1 > 2</h2>
+            <h2 v-click="2">假設要做一個感應門/燈，要求無接觸，人接近時開啟。</h2>
+            <h2 v-click="3">第二周提過的倒車雷達，透過超音波感測器偵測障礙物距離。</h2>
+        </div>
+        <div style="width: 50%; display: flex; flex-direction: column; align-items: center; box-sizing: border-box;" v-click="4">
+            <img style="width: 50%; height: auto;" src="https://cdn.7tv.app/emote/01F6W9KDJ00007WR3JGSXZVR14/4x.webp">
+            <h2>但如果今天是一台車、或其他物品，甚至一片落葉、一張紙飄到感測器前，會發生什麼?</h2>
         </div>
     </div>
 </div>
