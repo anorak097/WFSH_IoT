@@ -34,6 +34,7 @@ routeAlias: Outline
         <h1><Link to="w12">第十二周教材</Link></h1>
         <h1><Link to="w13">第十三周教材</Link></h1>
         <h1><Link to="w14">第十四周教材</Link></h1>
+        <h1><Link to="w15">第十五周教材</Link></h1>
     </div>
 </div>
 
@@ -1579,6 +1580,344 @@ color: dark
         <div style="width: 50%; display: flex; flex-direction: column; align-items: center; box-sizing: border-box;" v-click="4">
             <img style="width: 50%; height: auto;" src="https://cdn.7tv.app/emote/01F6W9KDJ00007WR3JGSXZVR14/4x.webp">
             <h2>但如果今天是一台車、或其他物品，甚至一片落葉、一張紙飄到感測器前，會發生什麼?</h2>
+        </div>
+    </div>
+</div>
+
+---
+transition: slide-left
+layout: top-title
+color: dark
+routeAlias: w15
+---
+
+::title::
+
+<h1 style="font-size: 2.5rem; font-weight: bold;">序列埠的延伸應用</h1>
+
+::content::
+
+<div style="margin-bottom: 10px;">
+    <div style="width: 100%; display: flex; align-items: flex-start; box-sizing: border-box;">
+        <div style="width: 50%; padding-right: 20px; box-sizing: border-box;">
+            <h2>序列埠 (Serial Port) 在之前的使用方式主要是用，
+
+```cpp
+void setup() {
+    Serial.begin(115200);
+}
+void loop() {
+    // String a = {感測器數值};
+    Serial.println(a);
+}
+```
+
+進行數值回讀，或是偵錯訊息的輸出。<br>
+但序列埠應用不只於此，也可以通過不同的協定，將資料傳回開發板，並由開發板進行後續的處理與控制。
+</h2>
+        </div>
+        <div style="width: 50%; display: flex; flex-direction: column; align-items: center; box-sizing: border-box;">
+            <h2 v-click="1">之前其實也用過藍芽序列埠通訊控制開發板。
+
+```cpp
+#include <BluetoothSerial.h>
+BluetoothSerial bt;
+const int LED = 2;
+void setup() {
+    pinMode(LED, OUTPUT);
+    bt.begin("ESP32-Lamp");
+}
+void loop() {
+    if (bt.available()) {
+        String cmd = bt.readStringUntil('\n');
+        cmd.trim();
+        if (cmd == "on") digitalWrite(LED, HIGH);
+        if (cmd == "off") digitalWrite(LED, LOW);
+        bt.println("LED " + cmd);
+    }
+}
+```            
+
+</h2>
+        </div>
+    </div>
+</div>
+
+
+---
+transition: slide-left
+layout: top-title
+color: dark
+---
+
+::title::
+
+<h1 style="font-size: 2.5rem; font-weight: bold;">序列埠的延伸應用</h1>
+
+::content::
+
+<div style="margin-bottom: 10px;">
+    <div style="width: 100%; display: flex; align-items: flex-start; box-sizing: border-box;">
+        <div style="width: 50%; padding-right: 20px; box-sizing: border-box;">
+            <h2>之前使用藍芽序列埠通訊的方式，即是<br> 透過BluetoothSerial 讀取訊息<br>分析訊息並拆解指令，透過邏輯操作硬體依照指令行動。</h2>
+        </div>
+        <div style="width: 50%; display: flex; flex-direction: column; align-items: center; box-sizing: border-box;">
+            <h2>今天來試著用序列埠通訊控制 1602 LCD 顯示器
+
+```cpp
+#include <LiquidCrystal_I2C.h>
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+void setup(){
+    Serial.begin(115200);
+}
+void loop(){
+    if (!Serial.available())return;
+    String input = Serial.readStringUntil('\n');
+    input.replace("\r", "");
+    // input  = Function + Parameter
+}
+```            
+
+<h3>指令規格: P1+內容、P2+內容、Clear</h3>
+</h2>
+        </div>
+    </div>
+</div>
+
+---
+transition: slide-left
+layout: top-title
+color: dark
+---
+
+::title::
+
+<h1 style="font-size: 2.5rem; font-weight: bold;">序列埠的延伸應用</h1>
+
+::content::
+
+<div style="margin-bottom: 10px;">
+    <div style="width: 100%; display: flex; align-items: flex-start; box-sizing: border-box;">
+        <div style="width: 55%; padding-right: 20px; box-sizing: border-box;">
+            <h2>今天額外使用 Python 繪製使用者圖形化介面 (Graphical User Interface, GUI)，讀取之前提過的 Teachable Machine 匯出的 TensorFlow 模型，辨識圖片或視訊鏡頭畫面，控制 1602 LCD 顯示器。
+            
+```python
+import time
+import tkinter as tk
+from tkinter import ttk, filedialog, messagebox
+
+import cv2
+import numpy as np
+import serial
+from serial.tools import list_ports
+from PIL import Image, ImageOps, ImageTk
+from tf_keras.models import load_model
+
+
+def lcd_text(s):
+    """LCD 1602 只能顯示 ASCII,非 ASCII 字元(如中文)換成 ?,並限制 16 字元"""
+    return "".join(c if 32 <= ord(c) < 127 else "?" for c in s)[:16]
+
+
+class App:
+    def __init__(self, root):
+        self.root = root
+        root.title("視覺辨識專案")
+        self.model = self.ser = self.cam = None
+        self.labels = []
+        self.last = None  # 最新一次辨識結果 (類別名稱, 信心度)
+
+        bar = ttk.Frame(root, padding=8)
+        bar.pack(fill="x")
+        ttk.Button(bar, text="載入模型", command=self.load).pack(side="left")
+        self.port = ttk.Combobox(bar, width=14, state="readonly",
+                                 postcommand=self.refresh)
+        self.port.pack(side="left", padx=4)
+        ttk.Button(bar, text="連接 開發板", command=self.connect).pack(side="left")
+        ttk.Button(bar, text="開/關鏡頭", command=self.toggle_cam).pack(side="left", padx=4)
+        ttk.Button(bar, text="匯入圖片", command=self.open_image).pack(side="left")
+        self.view = ttk.Label(root, text="請先載入模型", anchor="center")
+        self.view.pack(padx=8)
+        self.result = ttk.Label(root, text="—", font=("", 24, "bold"))
+        self.result.pack()
+        self.log = tk.Listbox(root, height=6)
+        self.log.pack(fill="x", padx=8, pady=8)
+        self.refresh()
+        self.tick()
+
+    def say(self, text):
+        line = time.strftime("%H:%M:%S ") + text
+        self.log.insert(0, line)
+        self.log.delete(100, "end")
+        print(line)  # 同時印到終端機
+
+    def refresh(self):
+        self.port["values"] = [p.device for p in list_ports.comports()]
+
+    def load(self):
+        h5 = filedialog.askopenfilename(title="選 keras_model.h5",
+                                        filetypes=[("Keras", "*.h5")])
+        if not h5:
+            return
+        txt = filedialog.askopenfilename(title="選 labels.txt",
+                                         filetypes=[("Labels", "*.txt")])
+        if not txt:
+            return
+        try:
+            self.model = load_model(h5, compile=False)
+            with open(txt, encoding="utf-8") as f:
+                # 每行格式為「0 類別名」
+                self.labels = [l.strip().split(" ", 1)[-1] for l in f if l.strip()]
+            self.last = None
+            self.say("模型載入完成")
+        except Exception as e:
+            messagebox.showerror("模型載入失敗", str(e))
+
+    def connect(self):
+        try:
+            if self.ser:
+                self.ser.close()
+            self.ser = serial.Serial(self.port.get(), 115200, timeout=0.1,
+                                     write_timeout=0.5)
+            self.say("已連接 " + self.port.get())
+        except Exception as e:
+            self.ser = None
+            messagebox.showerror("連接失敗", str(e))
+
+    def send(self, msg):
+        if self.ser:
+            try:
+                self.ser.write((msg + "\n").encode())
+            except serial.SerialException as e:
+                self.ser = None
+                self.say(f"序列埠中斷:{e}")
+
+    def report(self):
+        """印出類別名稱與信心度,並送到 開發板 的 LCD(P1/P2 指令)"""
+        if not self.last:
+            self.say("尚無辨識結果")
+            return
+        name, conf = self.last
+        self.say(f"類別:{name},信心度:{conf:.1%}")
+        self.send("P1" + lcd_text(name))
+        self.send("P2" + lcd_text(f"{conf:.1%}"))
+
+    def toggle_cam(self):
+        if self.cam:
+            self.cam.release()
+            self.cam = None
+            return
+        self.cam = cv2.VideoCapture(0)
+        if not self.cam.isOpened():
+            self.cam = None
+            messagebox.showerror("鏡頭", "無法開啟視訊鏡頭")
+
+    def open_image(self):
+        path = filedialog.askopenfilename(
+            filetypes=[("圖片", "*.jpg *.jpeg *.png *.bmp")])
+        if not path:
+            return
+        if self.cam:
+            self.toggle_cam()
+        img = Image.open(path).convert("RGB")
+        self.show(img)
+        self.classify(img)
+        self.report()  # 匯入圖片時直接印出一次結果
+
+    def show(self, img):
+        preview = img.copy()
+        preview.thumbnail((560, 420))
+        self.photo = ImageTk.PhotoImage(preview)
+        self.view.config(image=self.photo, text="")
+
+    def classify(self, img):
+        self.last = None
+        if not self.model:
+            self.result.config(text="尚未載入模型")
+            return
+        x = np.asarray(ImageOps.fit(img, (224, 224)), np.float32) / 127.5 - 1
+        p = self.model(x[None], training=False).numpy()[0]
+        k = int(np.argmax(p))
+        if k >= len(self.labels):
+            return
+        self.last = (self.labels[k], float(p[k]))
+        self.result.config(text=f"{self.labels[k]}  {p[k]:.1%}")
+
+    def read_serial(self):
+        try:
+            while self.ser and self.ser.in_waiting:
+                msg = self.ser.readline().decode(errors="ignore").strip()
+                if msg == "BTN":  # 開發板 按鈕被按下時,印出目前辨識結果
+                    self.report()
+        except serial.SerialException as e:
+            self.ser = None
+            self.say(f"序列埠中斷:{e}")
+
+    def tick(self):
+        self.read_serial()
+        if self.cam:
+            ok, frame = self.cam.read()
+            if ok:
+                img = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+                self.show(img)
+                self.classify(img)
+        self.root.after(60, self.tick)
+
+    def close(self):
+        if self.cam:
+            self.cam.release()
+        if self.ser:
+            self.ser.close()
+        self.root.destroy()
+
+
+if __name__ == "__main__":
+    root = tk.Tk()
+    app = App(root)
+    root.protocol("WM_DELETE_WINDOW", app.close)
+    root.mainloop()
+```
+
+</h2>
+        </div>
+        <div style="width: 45%; display: flex; flex-direction: column; align-items: center; box-sizing: border-box;">
+            <img src="./public/py_app_demo.png">
+        </div>
+    </div>
+</div>
+
+---
+transition: slide-left
+layout: top-title
+color: dark
+---
+
+::title::
+
+<h1 style="font-size: 2.5rem; font-weight: bold;">序列埠的延伸應用</h1>
+
+::content::
+
+<div style="margin-bottom: 10px;">
+    <div style="width: 100%; display: flex; align-items: flex-start; box-sizing: border-box;">
+        <div style="width: 100%; padding-right: 20px; box-sizing: border-box;">
+            <h2>
+            
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+```
+```bash
+python -m pip install --upgrade pip
+pip install tensorflow tf_keras opencv-python pillow pyserial
+```
+```bash
+python app.py
+```
+
+</h2>
         </div>
     </div>
 </div>
