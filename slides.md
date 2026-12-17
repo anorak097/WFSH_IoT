@@ -1674,9 +1674,9 @@ void setup(){
 }
 void loop(){
     if (!Serial.available())return;
-    String input = Serial.readStringUntil('\n');
-    input.replace("\r", "");
-    // input  = Function + Parameter
+    String cmd = Serial.readStringUntil('\n');
+    cmd.replace("\r", "");
+    // cmd  = Function + Parameter
 }
 ```            
 
